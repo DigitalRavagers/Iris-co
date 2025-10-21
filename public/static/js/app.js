@@ -24,7 +24,7 @@ window.addEventListener('load', () => {
       preloader.classList.add('hidden');
       setTimeout(() => preloader.remove(), 800);
     }
-  }, 3000); // 3 seconds as requested
+  }, 2200); // Show text for 2.2 seconds then fade out
 });
 
 // Hero Carousel

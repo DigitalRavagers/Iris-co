@@ -74,25 +74,17 @@ body {
   text-align: center;
   padding: 0 20px;
   max-width: 800px;
-  animation: fadeInWords 3s ease-in-out;
+  animation: fadeInText 0.8s ease-out forwards;
 }
 
-@keyframes fadeInWords {
+@keyframes fadeInText {
   0% { 
     opacity: 0;
-    transform: scale(0.95);
-  }
-  20% { 
-    opacity: 1;
-    transform: scale(1);
-  }
-  80% { 
-    opacity: 1;
-    transform: scale(1);
+    transform: translateY(20px);
   }
   100% { 
-    opacity: 0;
-    transform: scale(1.05);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
