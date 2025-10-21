@@ -365,40 +365,75 @@ app.post('/api/chatbot', async (c) => {
   try {
     const { message, conversationHistory, brandContext } = await c.req.json();
     
-    // Simple rule-based chatbot for demo (until API keys are working)
-    const userMessage = message.toLowerCase();
+    // Gemini API configuration with fresh key
+    const apiKey = 'AIzaSyBvEMBb_JM6d34-txOLltQS5_XFNYK-Q_g';
+    const apiEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
     
-    // Define responses based on keywords
-    let response = '';
+    // Build Gemini-format conversation
+    const contents = [];
     
-    if (userMessage.includes('hello') || userMessage.includes('hi') || userMessage.includes('hey')) {
-      response = "👋 Welcome to IRIS & CO! I'm here to help you discover our revolutionary adjustable kaftans. Our kaftans adapt to your changing body throughout the day - one garment, three fits, infinite confidence. What would you like to know?";
-    } else if (userMessage.includes('adjustable') || userMessage.includes('how does') || userMessage.includes('work')) {
-      response = "Our revolutionary adjustable system features a built-in intelligent belt that lets you control your fit in seconds! ✨\n\n🌅 **Morning Energy**: Tighten for a form-fitting, powerful silhouette\n☀️ **Afternoon Comfort**: Loosen for breathable ease during midday\n🌙 **Evening Calm**: Flow freely for maximum relaxation\n\nIt's designed to adapt to your body's natural changes throughout the day. Would you like to see our collections?";
-    } else if (userMessage.includes('size') || userMessage.includes('sizing') || userMessage.includes('fit')) {
-      response = "Great question! Our kaftans come in sizes S, M, L, XL, and XXL. Because of the adjustable belt system, each size fits a wider range than traditional clothing - it's truly 'one-size-fits-many'! 📏\n\nThe adjustability means you don't have to worry about daily fluctuations or body changes. Which collection interests you most?";
-    } else if (userMessage.includes('collection') || userMessage.includes('style') || userMessage.includes('festival') || userMessage.includes('resort') || userMessage.includes('urban')) {
-      response = "We have three stunning collections! 🎨\n\n💎 **Festival Fusion** - Rich, embellished kaftans perfect for celebrations and special occasions (Emerald, Fuchsia, Burgundy)\n\n🏖️ **Resort Elegance** - Breezy, vacation-ready kaftans that flow from beach to dinner effortlessly (Turquoise, Sage, Mint, Lavender)\n\n🏙️ **Urban Chic** - Minimalist everyday elegance that transforms from boardroom to brunch (Navy, Champagne, Ivory, Blush)\n\nWhich vibe speaks to you?";
-    } else if (userMessage.includes('price') || userMessage.includes('cost') || userMessage.includes('how much')) {
-      response = "Our premium kaftans range from $129-$199 USD 💰\n\nThey're investment pieces designed to replace multiple outfits in your wardrobe. Plus, we offer:\n✨ Free shipping on orders over $150\n✨ 30-day returns\n✨ Premium breathable fabrics\n✨ Zero maintenance (machine washable, no ironing!)\n\nWould you like to explore a specific collection?";
-    } else if (userMessage.includes('shipping') || userMessage.includes('delivery') || userMessage.includes('ship')) {
-      response = "We ship globally! 🌍\n\n📦 **Free shipping** on orders over $150\n📦 Standard delivery: 5-7 business days\n📦 Express options available at checkout\n\nAll orders are carefully packaged and tracked. Where would you like us to ship?";
-    } else if (userMessage.includes('return') || userMessage.includes('refund') || userMessage.includes('exchange')) {
-      response = "We want you to love your kaftan! 💕\n\n✅ 30-day return policy\n✅ Free returns on all orders\n✅ Full refund or exchange\n✅ No questions asked\n\nJust reach out to hello@irisandco.com if you need to make a return. Your satisfaction is our priority!";
-    } else if (userMessage.includes('founder') || userMessage.includes('nancy') || userMessage.includes('story') || userMessage.includes('brand')) {
-      response = "IRIS & CO was founded by Nancy John, who experienced firsthand the frustration of clothes that don't adapt to women's changing bodies. 👗\n\nShe asked: *Why can't one garment adapt to you, instead of you adapting to it?*\n\nThat question led to our revolutionary adjustable kaftan system. We're not just selling kaftans - we're offering freedom, confidence, and comfort that moves with you. It's your mood, your fit, your power! 💪";
-    } else if (userMessage.includes('fabric') || userMessage.includes('material') || userMessage.includes('quality')) {
-      response = "We use only premium, breathable fabrics that drape beautifully at any fit level! ✨\n\n🌟 Luxurious feel against your skin\n🌟 Wrinkle-resistant\n🌟 Machine washable\n🌟 No dry cleaning needed\n🌟 Holds color beautifully\n\nOur kaftans are designed to make you feel incredible while requiring zero maintenance. Real luxury for real life!";
-    } else {
-      response = "I'd love to help you find your perfect kaftan! 😊\n\nHere's what I can tell you about:\n• Our revolutionary adjustable system\n• Three curated collections (Festival, Resort, Urban)\n• Sizing and fit guidance\n• Pricing and shipping\n• Returns and exchanges\n• Our founder Nancy's story\n\nWhat would you like to know more about?";
+    // Add brand context as first user message
+    if (brandContext) {
+      contents.push({
+        role: 'user',
+        parts: [{ text: brandContext }]
+      });
+      contents.push({
+        role: 'model',
+        parts: [{ text: 'Understood! I am now your AI shopping assistant for IRIS & CO. I will help customers with empowering, authentic guidance about our revolutionary adjustable kaftans that adapt to women\'s changing bodies throughout the day. How can I assist you?' }]
+      });
     }
     
-    return c.json({ response });
+    // Add conversation history
+    if (conversationHistory && conversationHistory.length > 0) {
+      conversationHistory.forEach((msg: any) => {
+        if (msg.role === 'user' || msg.role === 'model') {
+          contents.push({
+            role: msg.role,
+            parts: [{ text: msg.content }]
+          });
+        }
+      });
+    }
     
-    /* Gemini API implementation (for when keys are working)
-    const apiKey = 'AIzaSyB3BN8Rzl0yaJ4dEZc8DdwGeSHeMFZHw6g';
-    const apiEndpoint = 'https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent';
-    */
+    // Add current user message
+    contents.push({
+      role: 'user',
+      parts: [{ text: message }]
+    });
+    
+    const requestBody = {
+      contents,
+      generationConfig: {
+        temperature: 0.7,
+        topK: 40,
+        topP: 0.95,
+        maxOutputTokens: 500,
+      }
+    };
+    
+    const response = await fetch(`${apiEndpoint}?key=${apiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(requestBody)
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Gemini API Error:', response.status, errorText);
+      throw new Error(`Gemini API error: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    
+    // Extract response text
+    if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+      return c.json({ response: data.candidates[0].content.parts[0].text });
+    }
+    
+    throw new Error('Invalid response format from Gemini API');
     
   } catch (error: any) {
     console.error('Chatbot API Error:', error);
