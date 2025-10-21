@@ -267,44 +267,52 @@ body {
 }
 
 .hero-tagline-container {
-  min-height: 180px;
+  min-height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
   position: relative;
 }
 
 .hero-tagline {
   position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
   text-align: center;
   width: 100%;
+  pointer-events: none;
 }
 
 .hero-tagline.active {
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 .hero-tagline h1 {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 700;
   margin-bottom: 16px;
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: -1px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
 .hero-tagline p {
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
   font-weight: 300;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   line-height: 1.6;
-  max-width: 700px;
+  max-width: 650px;
   margin: 0 auto;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  padding: 0 20px;
 }
 
 .hero-ctas {
@@ -749,10 +757,33 @@ body {
   
   .hero {
     height: 70vh;
+    min-height: 500px;
   }
   
-  .hero h1 {
-    font-size: 2.5rem;
+  .hero-tagline-container {
+    min-height: 160px;
+    margin-bottom: 20px;
+  }
+  
+  .hero-tagline h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  
+  .hero-tagline p {
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
+    max-width: 90%;
+    padding: 0 15px;
+  }
+  
+  .hero-ctas {
+    gap: 12px;
+  }
+  
+  .btn {
+    padding: 12px 28px;
+    font-size: 14px;
   }
   
   .collections-grid,
@@ -772,6 +803,12 @@ body {
   
   .filter-container {
     padding: 0 20px;
+    gap: 12px;
+  }
+  
+  .filter-btn {
+    padding: 8px 18px;
+    font-size: 13px;
   }
 }
 

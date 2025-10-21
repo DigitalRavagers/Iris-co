@@ -518,7 +518,7 @@ app.get('/', async (c) => {
             
             <div class="collections-grid">
                 <div class="collection-card" onclick="window.location='/shop?collection=festival-fusion'">
-                    <img src="https://page.gensparksite.com/v1/base64_upload/fafd80ef64aae851d7700206dc4be6a9" alt="Festival Fusion Collection">
+                    <img src="https://cdn1.genspark.ai/user-upload-image/5_generated/5d3a6984-158c-4a7c-a93d-4b70d260ec6e.jpeg" alt="Festival Fusion Collection - Emerald kaftan with gold embroidery">
                     <div class="collection-overlay">
                         <h3 class="collection-name">Festival Fusion</h3>
                         <p class="collection-count">Rich, embellished kaftans for celebrations</p>
@@ -526,7 +526,7 @@ app.get('/', async (c) => {
                 </div>
                 
                 <div class="collection-card" onclick="window.location='/shop?collection=resort-elegance'">
-                    <img src="https://page.gensparksite.com/v1/base64_upload/b9f4eae09ba4ba36f6f71a2f86d8e54d" alt="Resort Elegance Collection">
+                    <img src="https://cdn1.genspark.ai/user-upload-image/5_generated/9f0fe7ee-5454-431d-8914-c6b653d082ad.jpeg" alt="Resort Elegance Collection - Turquoise kaftan on beach">
                     <div class="collection-overlay">
                         <h3 class="collection-name">Resort Elegance</h3>
                         <p class="collection-count">Breezy vacation-ready kaftans</p>
@@ -534,7 +534,7 @@ app.get('/', async (c) => {
                 </div>
                 
                 <div class="collection-card" onclick="window.location='/shop?collection=urban-chic'">
-                    <img src="https://page.gensparksite.com/v1/base64_upload/87a7e1cd56d044f7ccbb7e9fce75aa11" alt="Urban Chic Collection">
+                    <img src="https://cdn1.genspark.ai/user-upload-image/5_generated/b997ee59-d160-477b-9088-ede7a17c9134.jpeg" alt="Urban Chic Collection - Minimalist charcoal kaftan">
                     <div class="collection-overlay">
                         <h3 class="collection-name">Urban Chic</h3>
                         <p class="collection-count">Minimalist everyday elegance</p>
