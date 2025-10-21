@@ -267,30 +267,31 @@ body {
 }
 
 .hero-tagline-container {
-  min-height: 200px;
+  min-height: 240px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
   position: relative;
 }
 
 .hero-tagline {
   position: absolute;
-  top: 0;
+  top: 50%;
   left: 0;
   right: 0;
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(-50%) translateY(30px);
   transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
   text-align: center;
   width: 100%;
   pointer-events: none;
+  padding: 0 20px;
 }
 
 .hero-tagline.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(-50%) translateY(0);
   pointer-events: auto;
 }
 
