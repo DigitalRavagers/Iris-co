@@ -238,53 +238,26 @@ YOUR ROLE: Help customers find their perfect kaftan, answer questions about sizi
   },
   
   async getGeminiResponse(userMessage) {
-    // Build conversation history
-    const conversationHistory = this.messages.map(msg => ({
-      role: msg.role,
-      parts: [{ text: msg.content }]
-    }));
-    
-    // Add brand context as system instruction
-    const prompt = {
-      contents: [
-        {
-          role: 'user',
-          parts: [{ text: this.brandContext }]
-        },
-        ...conversationHistory,
-        {
-          role: 'user',
-          parts: [{ text: userMessage }]
-        }
-      ],
-      generationConfig: {
-        temperature: 0.7,
-        topK: 40,
-        topP: 0.95,
-        maxOutputTokens: 500,
-      }
-    };
-    
-    const response = await fetch(`${this.apiEndpoint}?key=${this.apiKey}`, {
+    // Call backend API route instead of direct Gemini API
+    const response = await fetch('/api/chatbot', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(prompt)
+      body: JSON.stringify({
+        message: userMessage,
+        conversationHistory: this.messages,
+        brandContext: this.brandContext
+      })
     });
     
     if (!response.ok) {
-      throw new Error(`Gemini API error: ${response.status}`);
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.error || `API error: ${response.status}`);
     }
     
     const data = await response.json();
-    
-    // Extract response text
-    if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
-      return data.candidates[0].content.parts[0].text;
-    }
-    
-    throw new Error('Invalid response format from Gemini API');
+    return data.response;
   }
 };
 

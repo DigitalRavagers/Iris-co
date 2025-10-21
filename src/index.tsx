@@ -360,6 +360,90 @@ Disallow: /api/`;
   return c.body(robots);
 });
 
+// Chatbot API endpoint
+app.post('/api/chatbot', async (c) => {
+  try {
+    const { message, conversationHistory, brandContext } = await c.req.json();
+    
+    // Gemini API key
+    const apiKey = 'AIzaSyBDZuWK9d1EqPvQWyqOl6N3RoG4kAQYZP4'; // Google AI Studio key
+    const apiEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+    
+    // Build conversation history for Gemini
+    const contents = [];
+    
+    // Add brand context first
+    if (brandContext) {
+      contents.push({
+        role: 'user',
+        parts: [{ text: brandContext }]
+      });
+      contents.push({
+        role: 'model',
+        parts: [{ text: 'I understand. I am now an AI shopping assistant for IRIS & CO, and I will help customers with empowering, authentic guidance about the revolutionary adjustable kaftan system.' }]
+      });
+    }
+    
+    // Add conversation history
+    if (conversationHistory && conversationHistory.length > 0) {
+      conversationHistory.forEach((msg: any) => {
+        if (msg.role === 'user' || msg.role === 'model') {
+          contents.push({
+            role: msg.role,
+            parts: [{ text: msg.content }]
+          });
+        }
+      });
+    }
+    
+    // Add current user message
+    contents.push({
+      role: 'user',
+      parts: [{ text: message }]
+    });
+    
+    const requestBody = {
+      contents,
+      generationConfig: {
+        temperature: 0.8,
+        topK: 40,
+        topP: 0.95,
+        maxOutputTokens: 500,
+      }
+    };
+    
+    const response = await fetch(`${apiEndpoint}?key=${apiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(requestBody)
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Gemini API Error:', response.status, errorText);
+      throw new Error(`Gemini API error: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    
+    // Extract response text
+    if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+      return c.json({ response: data.candidates[0].content.parts[0].text });
+    }
+    
+    throw new Error('Invalid response format from Gemini API');
+    
+  } catch (error: any) {
+    console.error('Chatbot API Error:', error);
+    return c.json({ 
+      error: 'Failed to get chatbot response',
+      details: error.message 
+    }, 500);
+  }
+});
+
 // ============================================
 // FRONTEND PAGES
 // ============================================
