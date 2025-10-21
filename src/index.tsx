@@ -429,13 +429,22 @@ app.get('/', async (c) => {
 
         <!-- Hero Carousel Section -->
         <section class="hero">
-            <!-- Carousel Slides with Background Images -->
+            <!-- Carousel Slides with Beautiful Lifestyle Images -->
             <div class="hero-carousel">
-                <div class="hero-slide active" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/fafd80ef64aae851d7700206dc4be6a9');"></div>
-                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/b9f4eae09ba4ba36f6f71a2f86d8e54d');"></div>
-                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/87a7e1cd56d044f7ccbb7e9fce75aa11');"></div>
-                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/0cc63e6d07d65f4a6e16c85f1f1c2cf1');"></div>
-                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/97fd6e3f9e6db15a1c9c9e18a2ce2e47');"></div>
+                <!-- Slide 1: Effortless Elegance - Emerald kaftan in luxury interior -->
+                <div class="hero-slide active" style="background-image: url('https://cdn1.genspark.ai/user-upload-image/5_generated/5d3a6984-158c-4a7c-a93d-4b70d260ec6e.jpeg');"></div>
+                
+                <!-- Slide 2: Empowering - Fuchsia kaftan on rooftop at sunset -->
+                <div class="hero-slide" style="background-image: url('https://cdn1.genspark.ai/user-upload-image/5_generated/5dc27a7a-8e0c-47aa-bf89-6b3f20b66631.jpeg');"></div>
+                
+                <!-- Slide 3: Authentic - Sage kaftan in cozy home setting -->
+                <div class="hero-slide" style="background-image: url('https://cdn1.genspark.ai/user-upload-image/5_generated/a2f8b12e-edae-4cc4-b92b-29cadea8853a.jpeg');"></div>
+                
+                <!-- Slide 4: Inclusive - Three diverse women on beach -->
+                <div class="hero-slide" style="background-image: url('https://cdn1.genspark.ai/user-upload-image/5_generated/20674dcc-abcb-4a92-8d4a-e7c6aa16f7ab.jpeg');"></div>
+                
+                <!-- Slide 5: Contemporary - Navy kaftan blending tradition and modern -->
+                <div class="hero-slide" style="background-image: url('https://cdn1.genspark.ai/user-upload-image/5_generated/c8b71469-d8e4-4de0-86c3-d376f69805e3.jpeg');"></div>
             </div>
 
             <!-- Hero Content with Rotating Taglines -->
