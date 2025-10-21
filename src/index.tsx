@@ -377,8 +377,8 @@ app.get('/', async (c) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>IRIS & CO - Effortless Elegance in Every Kaftan</title>
-        <meta name="description" content="Discover premium adjustable kaftans for the modern woman. From festival celebrations to resort elegance, find your perfect style with IRIS & CO." />
+        <title>IRIS & CO - Embrace Your Power, Celebrate Your Curves</title>
+        <meta name="description" content="Revolutionary adjustable kaftans that adapt to your changing body and mood. One garment, three fits, infinite confidence. For every woman, every body, every moment." />
         
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -395,7 +395,7 @@ app.get('/', async (c) => {
         <!-- Pre-loader Animation -->
         <div id="preloader">
             <div class="preloader-text">
-                Effortless Elegance—Your Mood, Your Fit, Your Power.
+                Embrace Your Power—Celebrate Your Curves
             </div>
         </div>
 
@@ -403,7 +403,7 @@ app.get('/', async (c) => {
         <header class="main-header">
             <div class="header-container">
                 <a href="/" class="logo">
-                    IRIS<span class="logo-fuchsia">&</span>CO
+                    IRIS<span class="logo-crimson">&</span>CO
                 </a>
                 
                 <nav class="main-nav">
@@ -450,16 +450,16 @@ app.get('/', async (c) => {
             <!-- Hero Content with Rotating Taglines -->
             <div class="hero-content">
                 <div class="hero-tagline-container">
-                    <!-- Main Brand Voice -->
+                    <!-- Option 1: Empowering (PRIMARY) -->
                     <div class="hero-tagline active">
-                        <h1>Effortless Elegance</h1>
-                        <p>Your Mood, Your Fit, Your Power</p>
-                    </div>
-                    
-                    <!-- Empowering -->
-                    <div class="hero-tagline">
                         <h1>Embrace Your Power</h1>
                         <p>Celebrate your curves, own your confidence</p>
+                    </div>
+                    
+                    <!-- Supportive with USP -->
+                    <div class="hero-tagline">
+                        <h1>Your Body Changes</h1>
+                        <p>One kaftan that adapts to your every mood and moment</p>
                     </div>
                     
                     <!-- Authentic -->
@@ -474,16 +474,16 @@ app.get('/', async (c) => {
                         <p>Every body, every moment, every mood</p>
                     </div>
                     
-                    <!-- Contemporary & Supportive -->
+                    <!-- Functional -->
                     <div class="hero-tagline">
-                        <h1>Tradition Reimagined</h1>
-                        <p>We get it - your body changes, your mood shifts</p>
+                        <h1>Boardroom to Brunch</h1>
+                        <p>Effortless style that moves with your day</p>
                     </div>
                 </div>
                 
                 <div class="hero-ctas">
-                    <a href="#collections" class="btn btn-primary">Shop Collections</a>
-                    <a href="/shop" class="btn btn-secondary">Explore All</a>
+                    <a href="#story" class="btn btn-primary">Discover Our Story</a>
+                    <a href="#collections" class="btn btn-secondary">Shop Now</a>
                 </div>
             </div>
 
@@ -494,6 +494,140 @@ app.get('/', async (c) => {
                 <div class="hero-carousel-indicator"></div>
                 <div class="hero-carousel-indicator"></div>
                 <div class="hero-carousel-indicator"></div>
+            </div>
+        </section>
+
+        <!-- Brand Story Section -->
+        <section class="brand-story" id="story">
+            <div class="brand-story-container">
+                <div class="brand-story-grid">
+                    <div class="brand-story-content">
+                        <h2>The Problem We <span class="story-highlight">Finally Solved</span></h2>
+                        <p>Every woman knows the frustration. Your body changes throughout the day - morning confidence, afternoon bloating, evening exhaustion. Your mood shifts. Your needs evolve.</p>
+                        
+                        <p>Traditional clothes don't understand this. They're designed for one moment, one body, one mood. You're forced to change outfits, adjust constantly, or suffer in discomfort.</p>
+                        
+                        <p><strong>We asked: Why can't one garment adapt to you, instead of you adapting to it?</strong></p>
+                        
+                        <p>That question led to something revolutionary - a kaftan with an intelligent built-in belt system that adjusts to your changing body throughout the day. Tight and form-fitting when you want power. Moderate when you need comfort. Loose when you want to breathe.</p>
+                        
+                        <p>It's not just a kaftan. It's freedom. It's confidence. It's your mood, your fit, your power.</p>
+                        
+                        <div class="story-founder">
+                            <p class="founder-name">Nancy John</p>
+                            <p class="founder-title">Founder, IRIS & CO</p>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-story-visual">
+                        <img src="https://cdn1.genspark.ai/user-upload-image/5_generated/5dc27a7a-8e0c-47aa-bf89-6b3f20b66631.jpeg" 
+                             alt="Nancy John - Founder of IRIS & CO" 
+                             loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Revolutionary USP Section -->
+        <section class="revolutionary-usp">
+            <div class="usp-container">
+                <h2>The Revolutionary Kaftan System</h2>
+                <p class="usp-subtitle">One garment. Three fits. Infinite confidence.</p>
+                
+                <div class="usp-features">
+                    <div class="usp-feature">
+                        <div class="usp-icon">
+                            <i class="fas fa-adjust"></i>
+                        </div>
+                        <h3>Intelligent Belt System</h3>
+                        <p>Built-in adjustable belt that lets you control your fit in seconds. From boardroom-ready to evening-relaxed with one simple adjustment.</p>
+                    </div>
+                    
+                    <div class="usp-feature">
+                        <div class="usp-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Adapts to Your Body</h3>
+                        <p>Your body changes - bloating, weight fluctuation, posture shifts. Our kaftan moves with you, not against you. Comfort that lasts all day.</p>
+                    </div>
+                    
+                    <div class="usp-feature">
+                        <div class="usp-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>Mood-Responsive Design</h3>
+                        <p>Feeling powerful? Tighten it. Need comfort? Loosen it. Want flow? Let it breathe. Your mood dictates your fit, not the other way around.</p>
+                    </div>
+                    
+                    <div class="usp-feature">
+                        <div class="usp-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Premium Fabrics</h3>
+                        <p>Luxurious fabrics that drape beautifully at any fit level. Breathable, wrinkle-resistant, and designed to make you feel incredible.</p>
+                    </div>
+                    
+                    <div class="usp-feature">
+                        <div class="usp-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Zero Maintenance</h3>
+                        <p>No ironing. No dry cleaning. No complicated care. Machine washable luxury that fits into your real life.</p>
+                    </div>
+                    
+                    <div class="usp-feature">
+                        <div class="usp-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h3>Global Elegance</h3>
+                        <p>Rooted in Indian craftsmanship, designed for the modern global woman. Tradition reimagined for today's world.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emotional Journey Section -->
+        <section class="emotional-journey">
+            <div class="journey-container">
+                <div class="journey-header">
+                    <h2>One Kaftan, Three Moods</h2>
+                    <p>Your day is a journey. Your kaftan should be too. Watch how one garment transforms with you from morning energy to evening calm.</p>
+                </div>
+                
+                <div class="journey-timeline">
+                    <div class="journey-moment">
+                        <div class="journey-visual">
+                            <img src="https://cdn1.genspark.ai/user-upload-image/5_generated/5d3a6984-158c-4a7c-a93d-4b70d260ec6e.jpeg" 
+                                 alt="Morning Energy - Form-fitting kaftan confidence" 
+                                 loading="lazy">
+                        </div>
+                        <span class="journey-time">Morning Energy</span>
+                        <h3>Tighten & Conquer</h3>
+                        <p>Start your day with power. Adjust the belt for a form-fitting silhouette that commands attention in meetings, presentations, and power moments.</p>
+                    </div>
+                    
+                    <div class="journey-moment">
+                        <div class="journey-visual">
+                            <img src="https://cdn1.genspark.ai/user-upload-image/5_generated/a2f8b12e-edae-4cc4-b92b-29cadea8853a.jpeg" 
+                                 alt="Afternoon Comfort - Moderate fit for work" 
+                                 loading="lazy">
+                        </div>
+                        <span class="journey-time">Afternoon Flow</span>
+                        <h3>Ease Into Comfort</h3>
+                        <p>Midday bloating? Post-lunch fatigue? Simply loosen the belt for breathable comfort while maintaining professional elegance.</p>
+                    </div>
+                    
+                    <div class="journey-moment">
+                        <div class="journey-visual">
+                            <img src="https://cdn1.genspark.ai/user-upload-image/5_generated/c8b71469-d8e4-4de0-86c3-d376f69805e3.jpeg" 
+                                 alt="Evening Relaxation - Loose flowing kaftan" 
+                                 loading="lazy">
+                        </div>
+                        <span class="journey-time">Evening Calm</span>
+                        <h3>Flow & Breathe</h3>
+                        <p>Unwind completely. Loosen the belt fully for maximum flow and relaxation. Effortless elegance that lets you truly breathe at home or evening events.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -512,8 +646,8 @@ app.get('/', async (c) => {
         <!-- Collections Section -->
         <section class="section" id="collections">
             <div class="section-header">
-                <h2 class="section-title">Our Collections</h2>
-                <p class="section-subtitle">Find your perfect style for every occasion</p>
+                <h2 class="section-title">Find Your Power</h2>
+                <p class="section-subtitle">Each collection is designed for your unique journey - celebration, escape, or everyday confidence</p>
             </div>
             
             <div class="collections-grid">
@@ -523,7 +657,7 @@ app.get('/', async (c) => {
                          loading="lazy">
                     <div class="collection-overlay">
                         <h3 class="collection-name">Festival Fusion</h3>
-                        <p class="collection-count">Rich, embellished kaftans for celebrations</p>
+                        <p class="collection-count">Command attention. Rich, embellished kaftans that adapt from ceremony to celebration.</p>
                     </div>
                 </div>
                 
@@ -533,7 +667,7 @@ app.get('/', async (c) => {
                          loading="lazy">
                     <div class="collection-overlay">
                         <h3 class="collection-name">Resort Elegance</h3>
-                        <p class="collection-count">Breezy vacation-ready kaftans</p>
+                        <p class="collection-count">Escape in comfort. Breezy vacation kaftans that flow from beach to dinner effortlessly.</p>
                     </div>
                 </div>
                 
@@ -543,7 +677,7 @@ app.get('/', async (c) => {
                          loading="lazy">
                     <div class="collection-overlay">
                         <h3 class="collection-name">Urban Chic</h3>
-                        <p class="collection-count">Minimalist everyday elegance</p>
+                        <p class="collection-count">Own every day. Minimalist elegance that transforms from boardroom to brunch.</p>
                     </div>
                 </div>
             </div>
