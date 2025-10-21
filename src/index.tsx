@@ -427,15 +427,64 @@ app.get('/', async (c) => {
             </div>
         </header>
 
-        <!-- Hero Section -->
+        <!-- Hero Carousel Section -->
         <section class="hero">
+            <!-- Carousel Slides with Background Images -->
+            <div class="hero-carousel">
+                <div class="hero-slide active" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/fafd80ef64aae851d7700206dc4be6a9');"></div>
+                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/b9f4eae09ba4ba36f6f71a2f86d8e54d');"></div>
+                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/87a7e1cd56d044f7ccbb7e9fce75aa11');"></div>
+                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/0cc63e6d07d65f4a6e16c85f1f1c2cf1');"></div>
+                <div class="hero-slide" style="background-image: url('https://page.gensparksite.com/v1/base64_upload/97fd6e3f9e6db15a1c9c9e18a2ce2e47');"></div>
+            </div>
+
+            <!-- Hero Content with Rotating Taglines -->
             <div class="hero-content">
-                <h1>Effortless Elegance</h1>
-                <p class="hero-subtitle">Kaftans that move with your mood</p>
+                <div class="hero-tagline-container">
+                    <!-- Main Brand Voice -->
+                    <div class="hero-tagline active">
+                        <h1>Effortless Elegance</h1>
+                        <p>Your Mood, Your Fit, Your Power</p>
+                    </div>
+                    
+                    <!-- Empowering -->
+                    <div class="hero-tagline">
+                        <h1>Embrace Your Power</h1>
+                        <p>Celebrate your curves, own your confidence</p>
+                    </div>
+                    
+                    <!-- Authentic -->
+                    <div class="hero-tagline">
+                        <h1>Real Comfort</h1>
+                        <p>For real women, every single day</p>
+                    </div>
+                    
+                    <!-- Inclusive -->
+                    <div class="hero-tagline">
+                        <h1>For Every Woman</h1>
+                        <p>Every body, every moment, every mood</p>
+                    </div>
+                    
+                    <!-- Contemporary & Supportive -->
+                    <div class="hero-tagline">
+                        <h1>Tradition Reimagined</h1>
+                        <p>We get it - your body changes, your mood shifts</p>
+                    </div>
+                </div>
+                
                 <div class="hero-ctas">
                     <a href="#collections" class="btn btn-primary">Shop Collections</a>
                     <a href="/shop" class="btn btn-secondary">Explore All</a>
                 </div>
+            </div>
+
+            <!-- Carousel Indicators -->
+            <div class="hero-carousel-indicators">
+                <div class="hero-carousel-indicator active"></div>
+                <div class="hero-carousel-indicator"></div>
+                <div class="hero-carousel-indicator"></div>
+                <div class="hero-carousel-indicator"></div>
+                <div class="hero-carousel-indicator"></div>
             </div>
         </section>
 
@@ -703,6 +752,513 @@ app.get('/shop', async (c) => {
                 `).join('')}
             </div>
         </div>
+    </body>
+    </html>
+  `);
+});
+
+// ============================================
+// COMPANY PAGES
+// ============================================
+
+// Privacy Policy
+app.get('/privacy-policy', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Privacy Policy - IRIS & CO</title>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="/static/css/main.css" rel="stylesheet">
+    </head>
+    <body>
+        <header class="main-header">
+            <div class="header-container">
+                <a href="/" class="logo">IRIS<span class="logo-fuchsia">&</span>CO</a>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="/shop">Shop All</a></li>
+                        <li><a href="/#collections">Collections</a></li>
+                        <li><a href="/about">Our Story</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="openCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="section" style="padding: 120px 40px 80px; max-width: 900px; margin: 0 auto;">
+            <h1 class="section-title" style="margin-bottom: 40px;">Privacy Policy</h1>
+            
+            <div style="line-height: 1.8; color: #666;">
+                <p style="margin-bottom: 20px;"><strong>Last Updated:</strong> October 2025</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Introduction</h2>
+                <p style="margin-bottom: 20px;">IRIS & CO ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or make a purchase from us.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Information We Collect</h2>
+                <p style="margin-bottom: 20px;">We collect information that you provide directly to us when you:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Create an account</li>
+                    <li>Make a purchase</li>
+                    <li>Subscribe to our newsletter</li>
+                    <li>Contact customer service</li>
+                    <li>Participate in surveys or promotions</li>
+                </ul>
+                
+                <p style="margin-bottom: 20px;"><strong>Information collected includes:</strong></p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Name and contact information (email, phone, address)</li>
+                    <li>Payment information (processed securely through Stripe/Razorpay)</li>
+                    <li>Order history and preferences</li>
+                    <li>Device and browsing information</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">How We Use Your Information</h2>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Process and fulfill your orders</li>
+                    <li>Send order confirmations and shipping updates</li>
+                    <li>Respond to your inquiries and provide customer support</li>
+                    <li>Send promotional emails (you can opt-out anytime)</li>
+                    <li>Improve our website and product offerings</li>
+                    <li>Prevent fraud and enhance security</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Information Sharing</h2>
+                <p style="margin-bottom: 20px;">We do not sell your personal information. We may share your information with:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li><strong>Service Providers:</strong> Payment processors, shipping partners, email service providers</li>
+                    <li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>
+                    <li><strong>Business Transfers:</strong> In connection with a merger, sale, or acquisition</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Data Security</h2>
+                <p style="margin-bottom: 20px;">We implement industry-standard security measures to protect your information. All payment transactions are processed through secure, PCI-compliant payment gateways (Stripe and Razorpay). However, no method of transmission over the Internet is 100% secure.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Your Rights</h2>
+                <p style="margin-bottom: 20px;">You have the right to:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Access your personal information</li>
+                    <li>Correct inaccurate information</li>
+                    <li>Request deletion of your information</li>
+                    <li>Opt-out of marketing communications</li>
+                    <li>Object to processing of your information</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Cookies</h2>
+                <p style="margin-bottom: 20px;">We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and personalize content. You can control cookies through your browser settings.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">International Transfers</h2>
+                <p style="margin-bottom: 20px;">Your information may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place for such transfers.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Children's Privacy</h2>
+                <p style="margin-bottom: 20px;">Our website is not intended for children under 13. We do not knowingly collect information from children.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Changes to This Policy</h2>
+                <p style="margin-bottom: 20px;">We may update this Privacy Policy from time to time. We will notify you of significant changes by posting the new policy on our website.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Contact Us</h2>
+                <p style="margin-bottom: 20px;">If you have questions about this Privacy Policy, please contact us at:</p>
+                <p style="margin-bottom: 20px;">
+                    <strong>IRIS & CO</strong><br>
+                    Email: privacy@irisandco.com<br>
+                    Phone: +1 (XXX) XXX-XXXX
+                </p>
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IRIS & CO</h3>
+                    <p style="margin-top: 16px; color: rgba(255,255,255,0.7);">Effortless Elegance—Your Mood, Your Fit, Your Power.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="/shop">All Kaftans</a></li>
+                        <li><a href="/shop?collection=festival-fusion">Festival Fusion</a></li>
+                        <li><a href="/shop?collection=resort-elegance">Resort Elegance</a></li>
+                        <li><a href="/shop?collection=urban-chic">Urban Chic</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/shipping-policy">Shipping Info</a></li>
+                        <li><a href="/refund-policy">Refund Policy</a></li>
+                        <li><a href="/terms-conditions">Terms & Conditions</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 IRIS & CO. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="/static/js/app.js"></script>
+    </body>
+    </html>
+  `);
+});
+
+// Refund Policy
+app.get('/refund-policy', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Refund Policy - IRIS & CO</title>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="/static/css/main.css" rel="stylesheet">
+    </head>
+    <body>
+        <header class="main-header">
+            <div class="header-container">
+                <a href="/" class="logo">IRIS<span class="logo-fuchsia">&</span>CO</a>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="/shop">Shop All</a></li>
+                        <li><a href="/#collections">Collections</a></li>
+                        <li><a href="/about">Our Story</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="openCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="section" style="padding: 120px 40px 80px; max-width: 900px; margin: 0 auto;">
+            <h1 class="section-title" style="margin-bottom: 40px;">Refund & Return Policy</h1>
+            
+            <div style="line-height: 1.8; color: #666;">
+                <p style="margin-bottom: 20px;"><strong>Last Updated:</strong> October 2025</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">30-Day Return Window</h2>
+                <p style="margin-bottom: 20px;">At IRIS & CO, we want you to love your kaftan. If you're not completely satisfied, you may return your purchase within <strong>30 days</strong> of delivery for a full refund or exchange.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Return Conditions</h2>
+                <p style="margin-bottom: 20px;">To be eligible for a return, your item must be:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Unworn, unwashed, and in original condition</li>
+                    <li>With all original tags attached</li>
+                    <li>In original packaging (if applicable)</li>
+                    <li>Accompanied by proof of purchase</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Non-Returnable Items</h2>
+                <p style="margin-bottom: 20px;">The following items cannot be returned:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Items marked as "Final Sale"</li>
+                    <li>Personalized or custom-made kaftans</li>
+                    <li>Gift cards</li>
+                    <li>Items damaged due to misuse</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">How to Initiate a Return</h2>
+                <p style="margin-bottom: 20px;"><strong>Step 1:</strong> Contact our customer service team at returns@irisandco.com or via our <a href="/contact" style="color: var(--fuchsia);">contact form</a>.</p>
+                <p style="margin-bottom: 20px;"><strong>Step 2:</strong> Provide your order number and reason for return.</p>
+                <p style="margin-bottom: 20px;"><strong>Step 3:</strong> Receive your return authorization and shipping instructions.</p>
+                <p style="margin-bottom: 20px;"><strong>Step 4:</strong> Ship the item back to us using a trackable shipping method.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Return Shipping</h2>
+                <p style="margin-bottom: 20px;"><strong>Domestic Returns:</strong> Return shipping is free for US orders. We'll provide a prepaid return label.</p>
+                <p style="margin-bottom: 20px;"><strong>International Returns:</strong> Customer is responsible for return shipping costs. We recommend using a trackable service.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Refund Process</h2>
+                <p style="margin-bottom: 20px;">Once we receive and inspect your return:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>We'll send you an email confirmation</li>
+                    <li>Refunds are processed within 5-7 business days</li>
+                    <li>Refund will be issued to your original payment method</li>
+                    <li>Please allow 5-10 business days for the refund to appear in your account</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Exchanges</h2>
+                <p style="margin-bottom: 20px;">We offer free exchanges for size or color within 30 days of delivery. To exchange an item, follow the same return process and indicate your preferred replacement in your return request.</p>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Damaged or Defective Items</h2>
+                <p style="margin-bottom: 20px;">If your item arrives damaged or defective:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Contact us within 7 days of delivery</li>
+                    <li>Provide photos of the damage</li>
+                    <li>We'll arrange a free return and send a replacement or issue a full refund</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Late or Missing Refunds</h2>
+                <p style="margin-bottom: 20px;">If you haven't received your refund after 10 business days:</p>
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Check your bank account again</li>
+                    <li>Contact your credit card company (processing may take time)</li>
+                    <li>Contact your bank</li>
+                    <li>If you've done all of this and still haven't received your refund, contact us at refunds@irisandco.com</li>
+                </ul>
+                
+                <h2 style="font-family: var(--font-heading); font-size: 24px; color: var(--charcoal); margin: 40px 0 20px;">Contact Us</h2>
+                <p style="margin-bottom: 20px;">For return or refund inquiries:</p>
+                <p style="margin-bottom: 20px;">
+                    <strong>IRIS & CO Customer Service</strong><br>
+                    Email: returns@irisandco.com<br>
+                    Phone: +1 (XXX) XXX-XXXX<br>
+                    Hours: Monday-Friday, 9AM-6PM EST
+                </p>
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IRIS & CO</h3>
+                    <p style="margin-top: 16px; color: rgba(255,255,255,0.7);">Effortless Elegance—Your Mood, Your Fit, Your Power.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="/shop">All Kaftans</a></li>
+                        <li><a href="/shop?collection=festival-fusion">Festival Fusion</a></li>
+                        <li><a href="/shop?collection=resort-elegance">Resort Elegance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/shipping-policy">Shipping Info</a></li>
+                        <li><a href="/refund-policy">Refund Policy</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 IRIS & CO. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="/static/js/app.js"></script>
+    </body>
+    </html>
+  `);
+});
+
+// Contact Page
+app.get('/contact', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Us - IRIS & CO</title>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="/static/css/main.css" rel="stylesheet">
+    </head>
+    <body>
+        <header class="main-header">
+            <div class="header-container">
+                <a href="/" class="logo">IRIS<span class="logo-fuchsia">&</span>CO</a>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="/shop">Shop All</a></li>
+                        <li><a href="/#collections">Collections</a></li>
+                        <li><a href="/about">Our Story</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="openCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="section" style="padding: 120px 40px 80px;">
+            <h1 class="section-title" style="margin-bottom: 60px;">Get In Touch</h1>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1200px; margin: 0 auto;">
+                <!-- Contact Form -->
+                <div>
+                    <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Send Us a Message</h2>
+                    <form style="display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--charcoal);">Name</label>
+                            <input type="text" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--charcoal);">Email</label>
+                            <input type="email" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--charcoal);">Subject</label>
+                            <input type="text" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--charcoal);">Message</label>
+                            <textarea required rows="6" style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Contact Information</h2>
+                    
+                    <div style="margin-bottom: 40px;">
+                        <div style="display: flex; align-items: start; gap: 20px; margin-bottom: 30px;">
+                            <i class="fas fa-envelope" style="font-size: 24px; color: var(--fuchsia); margin-top: 4px;"></i>
+                            <div>
+                                <h3 style="font-weight: 600; margin-bottom: 8px; color: var(--charcoal);">Email</h3>
+                                <p style="color: #666;">hello@irisandco.com</p>
+                                <p style="color: #666;">support@irisandco.com</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: start; gap: 20px; margin-bottom: 30px;">
+                            <i class="fas fa-phone" style="font-size: 24px; color: var(--sea-green); margin-top: 4px;"></i>
+                            <div>
+                                <h3 style="font-weight: 600; margin-bottom: 8px; color: var(--charcoal);">Phone</h3>
+                                <p style="color: #666;">+1 (XXX) XXX-XXXX</p>
+                                <p style="color: #999; font-size: 14px;">Mon-Fri, 9AM-6PM EST</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: start; gap: 20px; margin-bottom: 30px;">
+                            <i class="fas fa-map-marker-alt" style="font-size: 24px; color: var(--fuchsia); margin-top: 4px;"></i>
+                            <div>
+                                <h3 style="font-weight: 600; margin-bottom: 8px; color: var(--charcoal);">Address</h3>
+                                <p style="color: #666;">
+                                    IRIS & CO<br>
+                                    [Your Business Address]<br>
+                                    [City, State, ZIP]
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: start; gap: 20px;">
+                            <i class="fas fa-clock" style="font-size: 24px; color: var(--sea-green); margin-top: 4px;"></i>
+                            <div>
+                                <h3 style="font-weight: 600; margin-bottom: 8px; color: var(--charcoal);">Business Hours</h3>
+                                <p style="color: #666;">
+                                    Monday - Friday: 9:00 AM - 6:00 PM EST<br>
+                                    Saturday: 10:00 AM - 4:00 PM EST<br>
+                                    Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 50px;">
+                        <h3 style="font-weight: 600; margin-bottom: 16px; color: var(--charcoal);">Follow Us</h3>
+                        <div style="display: flex; gap: 16px;">
+                            <a href="#" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fuchsia); color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 20px;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" style="width: 44px; height: 44px; border-radius: 50%; background: var(--sea-green); color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 20px;">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fuchsia); color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 20px;">
+                                <i class="fab fa-pinterest"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div style="max-width: 900px; margin: 100px auto 0;">
+                <h2 class="section-title" style="margin-bottom: 40px;">Frequently Asked Questions</h2>
+                <div style="display: grid; gap: 30px;">
+                    <div>
+                        <h3 style="font-size: 20px; margin-bottom: 12px; color: var(--charcoal);">How long does shipping take?</h3>
+                        <p style="color: #666; line-height: 1.8;">Domestic orders typically arrive within 3-5 business days. International shipping takes 7-14 business days depending on location.</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 20px; margin-bottom: 12px; color: var(--charcoal);">What is your return policy?</h3>
+                        <p style="color: #666; line-height: 1.8;">We offer 30-day returns for unworn items with tags attached. See our <a href="/refund-policy" style="color: var(--fuchsia);">Refund Policy</a> for details.</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 20px; margin-bottom: 12px; color: var(--charcoal);">How do I track my order?</h3>
+                        <p style="color: #666; line-height: 1.8;">You'll receive a tracking number via email once your order ships. You can also track your order in your account dashboard.</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 20px; margin-bottom: 12px; color: var(--charcoal);">Do you offer international shipping?</h3>
+                        <p style="color: #666; line-height: 1.8;">Yes! We ship globally to over 50 countries. Shipping costs and delivery times vary by destination.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IRIS & CO</h3>
+                    <p style="margin-top: 16px; color: rgba(255,255,255,0.7);">Effortless Elegance—Your Mood, Your Fit, Your Power.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="/shop">All Kaftans</a></li>
+                        <li><a href="/shop?collection=festival-fusion">Festival Fusion</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/shipping-policy">Shipping Info</a></li>
+                        <li><a href="/refund-policy">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 IRIS & CO. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="/static/js/app.js"></script>
     </body>
     </html>
   `);

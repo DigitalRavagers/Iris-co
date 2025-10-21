@@ -27,6 +27,89 @@ window.addEventListener('load', () => {
   }, 3000); // 3 seconds as requested
 });
 
+// Hero Carousel
+const HeroCarousel = {
+  currentSlide: 0,
+  slides: [],
+  taglines: [],
+  interval: null,
+  duration: 5000, // 5 seconds per slide
+
+  init() {
+    this.slides = document.querySelectorAll('.hero-slide');
+    this.taglines = document.querySelectorAll('.hero-tagline');
+    this.indicators = document.querySelectorAll('.hero-carousel-indicator');
+    
+    if (this.slides.length === 0) return;
+    
+    // Show first slide
+    this.showSlide(0);
+    
+    // Start auto-rotation
+    this.startAutoRotate();
+    
+    // Add indicator click handlers
+    this.indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        this.goToSlide(index);
+      });
+    });
+  },
+
+  showSlide(index) {
+    // Remove active class from all
+    this.slides.forEach(slide => slide.classList.remove('active'));
+    this.taglines.forEach(tagline => tagline.classList.remove('active'));
+    this.indicators.forEach(indicator => {
+      indicator.classList.remove('active');
+      indicator.style.setProperty('--progress', '0%');
+    });
+    
+    // Add active class to current
+    if (this.slides[index]) {
+      this.slides[index].classList.add('active');
+    }
+    if (this.taglines[index]) {
+      this.taglines[index].classList.add('active');
+    }
+    if (this.indicators[index]) {
+      this.indicators[index].classList.add('active');
+    }
+    
+    this.currentSlide = index;
+  },
+
+  nextSlide() {
+    const next = (this.currentSlide + 1) % this.slides.length;
+    this.showSlide(next);
+  },
+
+  goToSlide(index) {
+    this.stopAutoRotate();
+    this.showSlide(index);
+    this.startAutoRotate();
+  },
+
+  startAutoRotate() {
+    this.stopAutoRotate();
+    this.interval = setInterval(() => {
+      this.nextSlide();
+    }, this.duration);
+  },
+
+  stopAutoRotate() {
+    if (this.interval) {
+      clearInterval(this.interval);
+      this.interval = null;
+    }
+  }
+};
+
+// Initialize hero carousel after DOM loads
+document.addEventListener('DOMContentLoaded', () => {
+  HeroCarousel.init();
+});
+
 // Sticky Header on Scroll
 let lastScroll = 0;
 window.addEventListener('scroll', () => {
