@@ -826,6 +826,7 @@ app.get('/', async (c) => {
 
         <!-- JavaScript -->
         <script src="/static/js/app.js"></script>
+        <script src="/static/js/chatbot.js"></script>
     </body>
     </html>
   `);
