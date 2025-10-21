@@ -364,7 +364,13 @@ Disallow: /api/`;
 // FRONTEND PAGES
 // ============================================
 
-app.get('/', (c) => {
+app.get('/', async (c) => {
+  const { DB } = c.env;
+  
+  // Load featured and bestseller products for homepage
+  const featured = await db.getProducts(DB, { is_featured: true });
+  const bestsellers = await db.getProducts(DB, { is_bestseller: true });
+  
   return c.html(`
     <!DOCTYPE html>
     <html lang="en">
@@ -373,168 +379,255 @@ app.get('/', (c) => {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>IRIS & CO - Effortless Elegance in Every Kaftan</title>
         <meta name="description" content="Discover premium adjustable kaftans for the modern woman. From festival celebrations to resort elegance, find your perfect style with IRIS & CO." />
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script>
-          tailwind.config = {
-            theme: {
-              extend: {
-                colors: {
-                  fuchsia: '#FF1493',
-                  seagreen: '#2E8B57'
-                }
-              }
-            }
-          }
-        </script>
-        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
-        <style>
-          .hero-gradient {
-            background: linear-gradient(135deg, #FF1493 0%, #2E8B57 100%);
-          }
-        </style>
-    </head>
-    <body class="bg-gray-50">
-        <div id="root">
-            <!-- Header -->
-            <header class="bg-white shadow-sm sticky top-0 z-50">
-                <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-                    <div class="flex justify-between items-center">
-                        <div class="text-2xl font-bold text-fuchsia">IRIS & CO.</div>
-                        <div class="hidden md:flex space-x-8">
-                            <a href="/shop" class="text-gray-700 hover:text-fuchsia">Shop</a>
-                            <a href="/collections" class="text-gray-700 hover:text-fuchsia">Collections</a>
-                            <a href="/about" class="text-gray-700 hover:text-fuchsia">About</a>
-                            <a href="/contact" class="text-gray-700 hover:text-fuchsia">Contact</a>
-                        </div>
-                        <div class="flex items-center space-x-4">
-                            <a href="/cart" class="text-gray-700 hover:text-fuchsia">
-                                <i class="fas fa-shopping-bag"></i>
-                            </a>
-                        </div>
-                    </div>
-                </nav>
-            </header>
-
-            <!-- Hero Section -->
-            <section class="hero-gradient text-white py-20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h1 class="text-5xl md:text-6xl font-bold mb-6">Effortless Elegance</h1>
-                    <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-                        Discover the perfect kaftan for every moment. One dress, infinite possibilities.
-                    </p>
-                    <div class="flex justify-center space-x-4">
-                        <a href="/shop" class="bg-white text-fuchsia px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">
-                            Shop Now
-                        </a>
-                        <a href="/collections" class="border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-fuchsia transition">
-                            Explore Collections
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Collections Preview -->
-            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Our Collections</h2>
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group cursor-pointer">
-                        <div class="h-64 bg-gradient-to-br from-pink-500 to-purple-600 group-hover:scale-105 transition-transform"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">Festival Fusion</h3>
-                            <p class="text-gray-600">Rich, embellished kaftans for celebrations</p>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group cursor-pointer">
-                        <div class="h-64 bg-gradient-to-br from-teal-400 to-cyan-600 group-hover:scale-105 transition-transform"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">Resort Elegance</h3>
-                            <p class="text-gray-600">Breezy vacation-ready kaftans</p>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group cursor-pointer">
-                        <div class="h-64 bg-gradient-to-br from-gray-700 to-gray-900 group-hover:scale-105 transition-transform"></div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">Urban Chic</h3>
-                            <p class="text-gray-600">Minimalist everyday elegance</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Features -->
-            <section class="bg-white py-16">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid md:grid-cols-4 gap-8 text-center">
-                        <div>
-                            <i class="fas fa-shipping-fast text-4xl text-fuchsia mb-4"></i>
-                            <h3 class="font-bold mb-2">Free Global Shipping</h3>
-                            <p class="text-sm text-gray-600">On orders over $200</p>
-                        </div>
-                        <div>
-                            <i class="fas fa-sync-alt text-4xl text-seagreen mb-4"></i>
-                            <h3 class="font-bold mb-2">Easy Returns</h3>
-                            <p class="text-sm text-gray-600">30-day return policy</p>
-                        </div>
-                        <div>
-                            <i class="fas fa-adjust text-4xl text-fuchsia mb-4"></i>
-                            <h3 class="font-bold mb-2">Adjustable Fit</h3>
-                            <p class="text-sm text-gray-600">One dress, multiple moods</p>
-                        </div>
-                        <div>
-                            <i class="fas fa-leaf text-4xl text-seagreen mb-4"></i>
-                            <h3 class="font-bold mb-2">Sustainable</h3>
-                            <p class="text-sm text-gray-600">Ethically sourced fabrics</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="bg-gray-900 text-white py-12">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid md:grid-cols-4 gap-8">
-                        <div>
-                            <h3 class="text-xl font-bold mb-4">IRIS & CO.</h3>
-                            <p class="text-gray-400">Effortless Elegance</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold mb-4">Shop</h4>
-                            <ul class="space-y-2 text-gray-400">
-                                <li><a href="/shop">All Products</a></li>
-                                <li><a href="/collections">Collections</a></li>
-                                <li><a href="/new-arrivals">New Arrivals</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-bold mb-4">Support</h4>
-                            <ul class="space-y-2 text-gray-400">
-                                <li><a href="/contact">Contact Us</a></li>
-                                <li><a href="/shipping">Shipping Info</a></li>
-                                <li><a href="/returns">Returns</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-bold mb-4">Follow Us</h4>
-                            <div class="flex space-x-4">
-                                <a href="#" class="text-2xl hover:text-fuchsia"><i class="fab fa-instagram"></i></a>
-                                <a href="#" class="text-2xl hover:text-fuchsia"><i class="fab fa-facebook"></i></a>
-                                <a href="#" class="text-2xl hover:text-fuchsia"><i class="fab fa-pinterest"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-                        <p>&copy; 2025 IRIS & CO. All rights reserved.</p>
-                    </div>
-                </div>
-            </footer>
-        </div>
         
-        <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
-        <script>
-          // Initialize cart session
-          let sessionId = localStorage.getItem('cart_session') || 'session_' + Date.now() + Math.random().toString(36);
-          localStorage.setItem('cart_session', sessionId);
-        </script>
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        
+        <!-- Font Awesome -->
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        
+        <!-- Custom Styles -->
+        <link href="/static/css/main.css" rel="stylesheet">
+    </head>
+    <body>
+        <!-- Pre-loader Animation -->
+        <div id="preloader">
+            <div class="preloader-text">
+                Effortless Elegance—Your Mood, Your Fit, Your Power.
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <a href="/" class="logo">
+                    IRIS<span class="logo-fuchsia">&</span>CO
+                </a>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="/shop">Shop All</a></li>
+                        <li><a href="#collections">Collections</a></li>
+                        <li><a href="/about">Our Story</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="icon-btn" id="search-btn" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="icon-btn" onclick="openCart()" aria-label="Shopping Cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Effortless Elegance</h1>
+                <p class="hero-subtitle">Kaftans that move with your mood</p>
+                <div class="hero-ctas">
+                    <a href="#collections" class="btn btn-primary">Shop Collections</a>
+                    <a href="/shop" class="btn btn-secondary">Explore All</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Filters -->
+        <div class="quick-filters">
+            <div class="filter-container">
+                <button class="filter-btn active" data-collection="all">All Kaftans</button>
+                <button class="filter-btn" data-collection="festival-fusion">Festival Fusion</button>
+                <button class="filter-btn" data-collection="resort-elegance">Resort Elegance</button>
+                <button class="filter-btn" data-collection="urban-chic">Urban Chic</button>
+                <button class="filter-btn" data-collection="new">New Arrivals</button>
+                <button class="filter-btn" data-collection="bestsellers">Bestsellers</button>
+            </div>
+        </div>
+
+        <!-- Collections Section -->
+        <section class="section" id="collections">
+            <div class="section-header">
+                <h2 class="section-title">Our Collections</h2>
+                <p class="section-subtitle">Find your perfect style for every occasion</p>
+            </div>
+            
+            <div class="collections-grid">
+                <div class="collection-card" onclick="window.location='/shop?collection=festival-fusion'">
+                    <img src="https://page.gensparksite.com/v1/base64_upload/fafd80ef64aae851d7700206dc4be6a9" alt="Festival Fusion Collection">
+                    <div class="collection-overlay">
+                        <h3 class="collection-name">Festival Fusion</h3>
+                        <p class="collection-count">Rich, embellished kaftans for celebrations</p>
+                    </div>
+                </div>
+                
+                <div class="collection-card" onclick="window.location='/shop?collection=resort-elegance'">
+                    <img src="https://page.gensparksite.com/v1/base64_upload/b9f4eae09ba4ba36f6f71a2f86d8e54d" alt="Resort Elegance Collection">
+                    <div class="collection-overlay">
+                        <h3 class="collection-name">Resort Elegance</h3>
+                        <p class="collection-count">Breezy vacation-ready kaftans</p>
+                    </div>
+                </div>
+                
+                <div class="collection-card" onclick="window.location='/shop?collection=urban-chic'">
+                    <img src="https://page.gensparksite.com/v1/base64_upload/87a7e1cd56d044f7ccbb7e9fce75aa11" alt="Urban Chic Collection">
+                    <div class="collection-overlay">
+                        <h3 class="collection-name">Urban Chic</h3>
+                        <p class="collection-count">Minimalist everyday elegance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section" style="background: var(--warm-gray);">
+            <div class="section-header">
+                <h2 class="section-title">Featured Kaftans</h2>
+                <p class="section-subtitle">Handpicked styles that define elegance</p>
+            </div>
+            
+            <div class="products-grid" id="featured-products">
+                ${featured.slice(0, 4).map(product => {
+                  const primaryImage = product.images.find(img => img.is_primary) || product.images[0];
+                  return `
+                    <div class="product-card" data-product-id="${product.id}">
+                      <div class="product-image-container">
+                        <img src="${primaryImage?.url || ''}" 
+                             alt="${product.name}" 
+                             class="product-image"
+                             loading="lazy">
+                        <span class="product-badge">Featured</span>
+                        <button class="product-quick-view" onclick="openQuickView('${product.slug}')">
+                          Quick View
+                        </button>
+                      </div>
+                      <div class="product-info">
+                        <div class="product-collection">${product.collection === 'festival-fusion' ? 'Festival Fusion' : product.collection === 'resort-elegance' ? 'Resort Elegance' : 'Urban Chic'}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">
+                          <span class="price-current">$${product.price.toFixed(2)}</span>
+                          ${product.compare_at_price ? `<span class="price-original">$${product.compare_at_price.toFixed(2)}</span>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+            </div>
+        </section>
+
+        <!-- Trust Signals -->
+        <section class="trust-section">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-globe"></i></div>
+                    <h3 class="trust-title">Global Shipping</h3>
+                    <p class="trust-desc">Free shipping on orders over $200</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h3 class="trust-title">Easy Exchanges</h3>
+                    <p class="trust-desc">30-day hassle-free returns</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-lock"></i></div>
+                    <h3 class="trust-title">Secure Payments</h3>
+                    <p class="trust-desc">Stripe & Razorpay protected</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon"><i class="fas fa-headset"></i></div>
+                    <h3 class="trust-title">24/7 Support</h3>
+                    <p class="trust-desc">Always here to help you</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bestsellers -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Customer Favorites</h2>
+                <p class="section-subtitle">Our most-loved kaftans</p>
+            </div>
+            
+            <div class="products-grid" id="bestseller-products">
+                ${bestsellers.slice(0, 4).map(product => {
+                  const primaryImage = product.images.find(img => img.is_primary) || product.images[0];
+                  return `
+                    <div class="product-card" onclick="window.location='/shop/${product.slug}'">
+                      <div class="product-image-container">
+                        <img src="${primaryImage?.url || ''}" 
+                             alt="${product.name}" 
+                             class="product-image"
+                             loading="lazy">
+                        <span class="product-badge">Bestseller</span>
+                      </div>
+                      <div class="product-info">
+                        <div class="product-collection">${product.collection === 'festival-fusion' ? 'Festival Fusion' : product.collection === 'resort-elegance' ? 'Resort Elegance' : 'Urban Chic'}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">
+                          <span class="price-current">$${product.price.toFixed(2)}</span>
+                          ${product.compare_at_price ? `<span class="price-original">$${product.compare_at_price.toFixed(2)}</span>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IRIS & CO</h3>
+                    <p style="margin-top: 16px; color: rgba(255,255,255,0.7); line-height: 1.8;">
+                        Effortless Elegance—Your Mood, Your Fit, Your Power.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="/shop">All Kaftans</a></li>
+                        <li><a href="/shop?collection=festival-fusion">Festival Fusion</a></li>
+                        <li><a href="/shop?collection=resort-elegance">Resort Elegance</a></li>
+                        <li><a href="/shop?collection=urban-chic">Urban Chic</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/shipping">Shipping Info</a></li>
+                        <li><a href="/returns">Returns Policy</a></li>
+                        <li><a href="/size-guide">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 IRIS & CO. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <!-- JavaScript -->
+        <script src="/static/js/app.js"></script>
     </body>
     </html>
   `);
