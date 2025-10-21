@@ -1,8 +1,9 @@
-/* IRIS & CO - Gemini API Chatbot Integration */
+/* IRIS & CO - AI Chatbot Integration via OpenRouter */
 
 const GeminiChatbot = {
-  apiKey: 'f4340f264e6085f13bed83ba64f1fcf3',
-  apiEndpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent',
+  apiKey: 'sk-LI9wwzKwcV1CmLRqD8xg7RmhTMcap40wHMrOWFYcG0koVerr',
+  apiEndpoint: 'https://openrouter.ai/api/v1/chat/completions',
+  model: 'google/gemini-2.0-flash-exp:free',
   isOpen: false,
   messages: [],
   

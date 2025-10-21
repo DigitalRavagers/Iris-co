@@ -365,75 +365,77 @@ app.post('/api/chatbot', async (c) => {
   try {
     const { message, conversationHistory, brandContext } = await c.req.json();
     
-    // Gemini API key
-    const apiKey = 'AIzaSyBDZuWK9d1EqPvQWyqOl6N3RoG4kAQYZP4'; // Google AI Studio key
-    const apiEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+    // OpenRouter API configuration
+    const apiKey = 'sk-LI9wwzKwcV1CmLRqD8xg7RmhTMcap40wHMrOWFYcG0koVerr';
+    const apiEndpoint = 'https://openrouter.ai/api/v1/chat/completions';
+    const model = 'google/gemini-2.0-flash-exp:free';
     
-    // Build conversation history for Gemini
-    const contents = [];
+    // Build messages array for OpenRouter (OpenAI-compatible format)
+    const messages = [];
     
-    // Add brand context first
+    // Add system message with brand context
     if (brandContext) {
-      contents.push({
-        role: 'user',
-        parts: [{ text: brandContext }]
-      });
-      contents.push({
-        role: 'model',
-        parts: [{ text: 'I understand. I am now an AI shopping assistant for IRIS & CO, and I will help customers with empowering, authentic guidance about the revolutionary adjustable kaftan system.' }]
+      messages.push({
+        role: 'system',
+        content: brandContext
       });
     }
     
     // Add conversation history
     if (conversationHistory && conversationHistory.length > 0) {
       conversationHistory.forEach((msg: any) => {
-        if (msg.role === 'user' || msg.role === 'model') {
-          contents.push({
-            role: msg.role,
-            parts: [{ text: msg.content }]
+        if (msg.role === 'user') {
+          messages.push({
+            role: 'user',
+            content: msg.content
+          });
+        } else if (msg.role === 'model') {
+          messages.push({
+            role: 'assistant',
+            content: msg.content
           });
         }
       });
     }
     
     // Add current user message
-    contents.push({
+    messages.push({
       role: 'user',
-      parts: [{ text: message }]
+      content: message
     });
     
     const requestBody = {
-      contents,
-      generationConfig: {
-        temperature: 0.8,
-        topK: 40,
-        topP: 0.95,
-        maxOutputTokens: 500,
-      }
+      model,
+      messages,
+      temperature: 0.7,
+      max_tokens: 500,
     };
     
-    const response = await fetch(`${apiEndpoint}?key=${apiKey}`, {
+    const response = await fetch(apiEndpoint, {
       method: 'POST',
       headers: {
+        'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
+        'HTTP-Referer': 'https://irisandco.com',
+        'X-Title': 'IRIS & CO Chatbot',
       },
       body: JSON.stringify(requestBody)
     });
     
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('Gemini API Error:', response.status, errorText);
-      throw new Error(`Gemini API error: ${response.status}`);
+      console.error('OpenRouter API Error:', response.status, errorText);
+      throw new Error(`OpenRouter API error: ${response.status}`);
     }
     
     const data = await response.json();
     
-    // Extract response text
-    if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
-      return c.json({ response: data.candidates[0].content.parts[0].text });
+    // Extract response text (OpenAI-compatible format)
+    if (data.choices && data.choices[0]?.message?.content) {
+      return c.json({ response: data.choices[0].message.content });
     }
     
-    throw new Error('Invalid response format from Gemini API');
+    throw new Error('Invalid response format from OpenRouter API');
     
   } catch (error: any) {
     console.error('Chatbot API Error:', error);
